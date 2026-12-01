@@ -21,6 +21,8 @@ const CAT_COLORS = {
   eip: '#0b7285',
   geth: '#24292f',
   spot: '#f08c00',
+  match: '#bc4c00',
+  perp: '#6f42c1',
 };
 
 function getProgress() {
