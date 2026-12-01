@@ -20,6 +20,7 @@ const CAT_COLORS = {
   pattern: '#57606a',
   eip: '#0b7285',
   geth: '#24292f',
+  spot: '#f08c00',
 };
 
 function getProgress() {
