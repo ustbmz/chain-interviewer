@@ -6,6 +6,7 @@ function mdLite(s) {
   return String(s)
     .replace(/```[a-zA-Z]*\n/g, '')
     .replace(/```/g, '')
+    .replace(/^>\s?/gm, '')          // blockquote 引用标记（精选版答案主体）
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/`([^`]+)`/g, '$1')
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1');
