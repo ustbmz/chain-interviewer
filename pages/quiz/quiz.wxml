@@ -28,6 +28,8 @@
 
       <view class="card qcard">
         <view class="meta">
+          <text wx:if="{{queue[idx].hot === 2}}" class="badge hot-2">🔥 必问</text>
+          <text wx:elif="{{queue[idx].hot === 1}}" class="badge hot-1">⭐ 高频</text>
           <text class="badge">{{queue[idx].levelName}}</text>
           <text class="badge">{{queue[idx].catName}}</text>
         </view>

@@ -36,6 +36,7 @@ function pickRound(n) {
     q: q.q,
     a: mdLite(q.a),
     catName: q.catName,
+    hot: q.hot || 0,
     levelName: store.LEVELS[q.level],
     state: store.stateOf(map, q.id),
     showA: false,

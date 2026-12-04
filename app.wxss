@@ -101,6 +101,8 @@ page {
 }
 .badge.known { background: #dafbe1; color: #1a7f37; }
 .badge.review { background: #fff3d4; color: #9a6700; }
+.badge.hot-2 { background: #ffebe9; color: #a40e26; font-weight: 600; }
+.badge.hot-1 { background: #fff8e5; color: #9a6700; font-weight: 600; }
 .hint {
   margin-top: 14rpx;
   font-size: 22rpx;

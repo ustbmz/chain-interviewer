@@ -16,11 +16,16 @@
       <view class="bar"><view class="fill" style="width: {{stats.pct}}%"></view></view>
     </view>
 
-    <!-- 筛选：题型单选下拉 -->
-    <view class="catselect" bindtap="openCats">
-      <text class="cs-label">题型</text>
-      <text class="cs-value {{activeCat !== 'all' ? 'picked' : ''}}">{{catLabel}}</text>
-      <text class="cs-arrow">▾</text>
+    <!-- 筛选：题型平铺 tab，点击即切换 -->
+    <view class="cattabs">
+      <view wx:for="{{catTabs}}" wx:key="id"
+        class="ctab {{item.id === activeCat ? 'on' : ''}}"
+        style="--tab-color: {{item.color}}"
+        data-id="{{item.id}}" bindtap="chooseCat">
+        <text class="ctab-dot"></text>
+        <text class="ctab-name">{{item.name}}</text>
+        <text class="ctab-n">{{item.count}}</text>
+      </view>
     </view>
 
     <!-- 单题卡片（支持左右滑动切题：右划上一个，左划下一步） -->
@@ -31,6 +36,8 @@
       >
         <view class="qmeta">
           <text class="qnum" style="color: {{cur.color}}">No.{{cur.no}}</text>
+          <text wx:if="{{cur.hot === 2}}" class="badge hot-2">🔥 必问</text>
+          <text wx:elif="{{cur.hot === 1}}" class="badge hot-1">⭐ 高频</text>
           <text class="badge">{{cur.levelName}}</text>
           <text class="catname">{{cur.catName}}</text>
           <text wx:if="{{cur.state === 'known'}}" class="badge known">已掌握</text>
@@ -59,27 +66,4 @@
   <view class="bbtn {{curIdx === 0 ? 'off' : ''}}" bindtap="onPrev">‹ 上一题</view>
   <view class="bbtn quiz" bindtap="onQuiz">🎤 模拟面试</view>
   <view class="bbtn next" bindtap="onNext">{{curIdx === list.length - 1 ? '下一步·我的 ›' : '下一题 ›'}}</view>
-</view>
-
-<!-- 题型单选弹层：点击即选中并关闭 -->
-<view wx:if="{{catPicker}}" class="catmask" bindtap="closeCats">
-  <view class="catsheet" catchtap="noop">
-    <view class="sheet-head">
-      <text class="sheet-title">选择题型</text>
-    </view>
-    <scroll-view class="sheet-list" scroll-y bounces="{{false}}">
-      <view
-        wx:for="{{tmpCats}}"
-        wx:key="id"
-        class="opt {{item.on ? 'on' : ''}}"
-        data-id="{{item.id}}"
-        bindtap="chooseCat"
-      >
-        <view class="opt-dot" style="background: {{item.color}};"></view>
-        <text class="opt-name">{{item.name}}</text>
-        <text class="opt-n">{{item.count}} 题</text>
-        <text wx:if="{{item.on}}" class="opt-check">✓</text>
-      </view>
-    </scroll-view>
-  </view>
 </view>

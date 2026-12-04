@@ -5,9 +5,8 @@ const LEVELS = ['', '基础', '进阶', '深水'];
 
 // 分类配色（与复习站面试中心一致）
 const CAT_COLORS = {
-  perp: '#6f42c1',
-  match: '#bc4c00',
-  basic: '#1a7f37',
+  perpTalk: '#8250df',
+  matchTalk: '#bf8700',
 };
 
 function getProgress() {

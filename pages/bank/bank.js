@@ -7,15 +7,16 @@ const feedback = require('../../utils/feedback.js');
 const NO = {};
 questions.forEach((q, i) => { NO[q.id] = i + 1; });
 
-const CAT_NAME = {};
-categories.forEach(c => { CAT_NAME[c.id] = c.name; });
+// 分类短名（tab 空间有限，完整名保留在题卡信息里）
+const CAT_SHORT = { perpTalk: '永续', matchTalk: '撮合' };
 
 Page({
   data: {
     activeCat: 'all',  // 当前题型：'all' = 全部
-    catLabel: '全部题型',
-    catPicker: false,  // 题型选择弹层
-    tmpCats: [],       // 弹层列表（on = 当前选中项）
+    // 题型平铺 tab：全部 + 两个分类，点击即切换
+    catTabs: [{ id: 'all', name: '全部', count: questions.length, color: '#2c4d79' },
+      ...categories.map(c => ({ id: c.id, name: CAT_SHORT[c.id] || c.name, count: c.count,
+        color: store.CAT_COLORS[c.id] || '#57606a' }))],
     list: [],      // 当前筛选下的题目序列
     curIdx: 0,     // 当前显示第几题
     cur: null,     // 当前题（渲染用）
@@ -48,6 +49,7 @@ Page({
       a: mdLite(q.a),
       levelName: store.LEVELS[q.level],
       catName: q.catName,
+      hot: q.hot || 0,
       color: store.CAT_COLORS[q.cat] || '#57606a',
       state: store.stateOf(map, q.id),
     }));
@@ -84,33 +86,12 @@ Page({
     this._animTimer = setTimeout(() => this.setData({ anim: '' }), 260);
   },
 
-  // ===== 题型单选弹层 =====
-  openCats() {
-    feedback.tap();
-    const { activeCat } = this.data;
-    const tmpCats = categories.map(c => ({
-      id: c.id, name: c.name, count: c.count,
-      color: store.CAT_COLORS[c.id] || '#57606a',
-      on: c.id === activeCat,
-    }));
-    this.setData({ catPicker: true, tmpCats });
-  },
-
-  closeCats() {
-    this.setData({ catPicker: false });
-  },
-
-  noop() {},
-
-  // 单选：点击即选中并关闭
+  // ===== 题型平铺切换 =====
   chooseCat(e) {
     feedback.tap();
     const id = e.currentTarget.dataset.id;
-    this.setData({
-      catPicker: false,
-      activeCat: id,
-      catLabel: id === 'all' ? '全部题型' : CAT_NAME[id],
-    });
+    if (id === this.data.activeCat) return;
+    this.setData({ activeCat: id });
     this.refresh();
   },
 
