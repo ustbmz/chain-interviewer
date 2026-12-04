@@ -7,6 +7,7 @@ const LEVELS = ['', '基础', '进阶', '深水'];
 const CAT_COLORS = {
   perpTalk: '#8250df',
   matchTalk: '#bf8700',
+  chat: '#1a7f37',
 };
 
 function getProgress() {
