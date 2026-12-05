@@ -1,30 +1,31 @@
-<navigation-bar title="链上面试官" back="{{false}}" background="#2c4d79" color="white"></navigation-bar>
+<navigation-bar title="链上面试官" back="{{false}}" background="#24292f" color="white"></navigation-bar>
 <scroll-view class="scrollarea" scroll-y type="list" scroll-top="{{scrollTop}}" bounces="{{false}}">
   <view class="wrap">
 
-    <!-- 顶部：口号 + 总进度 -->
+    <!-- 顶部：口号 + 右上角答对题数；底边即进度条（浅灰轨道 + 墨黑填充） -->
     <view class="card hero">
       <view class="hero-brand">
         <image class="hero-logo" src="/assets/images/logo.png" mode="aspectFit" />
-        <view class="hero-title">链上面试官，链下拿 offer</view>
+        <view class="hero-col">
+          <view class="hero-title">链上面试官，链下拿 offer</view>
+          <view class="hero-sub">先自己答，再对照解析，稳稳上岸。</view>
+        </view>
       </view>
-      <view class="hero-sub">先自己答，再对照解析，稳稳上岸。</view>
-      <view class="hero-stats">
-        <text class="hs-main">已掌握 {{stats.known}} / {{stats.total}}</text>
-        <text class="hs-dim">待复习 {{stats.review}} · 未掌握 {{stats.todo}}</text>
+      <text class="hero-count">{{stats.known}}/{{stats.total}}</text>
+      <view class="cat-progress">
+        <view class="cat-progress-line"></view>
+        <view class="cat-progress-fill" style="width: {{stats.pct}}%"></view>
       </view>
-      <view class="bar"><view class="fill" style="width: {{stats.pct}}%"></view></view>
     </view>
 
-    <!-- 筛选：题型平铺 tab，点击即切换 -->
-    <view class="cattabs">
-      <view wx:for="{{catTabs}}" wx:key="id"
-        class="ctab {{item.id === activeCat ? 'on' : ''}}"
-        style="--tab-color: {{item.color}}"
-        data-id="{{item.id}}" bindtap="chooseCat">
-        <text class="ctab-dot"></text>
-        <text class="ctab-name">{{item.name}}</text>
-        <text class="ctab-n">{{item.count}}</text>
+    <!-- 筛选：分类胶囊（与头部各自独立） -->
+    <view class="filters">
+      <view class="cattabs">
+        <view wx:for="{{catTabs}}" wx:key="id"
+          class="ctab {{item.id === activeCat ? 'on' : ''}}"
+          data-id="{{item.id}}" bindtap="chooseCat">
+          <text class="ctab-name">{{item.name}}</text>
+        </view>
       </view>
     </view>
 
@@ -50,7 +51,7 @@
         </view>
 
         <view class="acts">
-          <view class="act {{cur.state === 'known' ? 'primary' : ''}}" data-id="{{cur.id}}" data-st="known" bindtap="onMark">🧠 已掌握</view>
+          <view class="act {{cur.state === 'known' ? 'primary' : ''}}" data-id="{{cur.id}}" data-st="known" bindtap="onMark"><view class="ico ico-check"></view>已掌握</view>
           <view class="act ghost" data-id="{{cur.id}}" data-st="none" bindtap="onMark">清除</view>
         </view>
       </view>
@@ -64,6 +65,6 @@
 <!-- 底部操作栏：上一步 / 模拟面试 / 下一步 -->
 <view class="bottombar">
   <view class="bbtn {{curIdx === 0 ? 'off' : ''}}" bindtap="onPrev">‹ 上一题</view>
-  <view class="bbtn quiz" bindtap="onQuiz">🎤 模拟面试</view>
+  <view class="bbtn quiz" bindtap="onQuiz"><view class="ico ico-mic"></view>模拟面试</view>
   <view class="bbtn next" bindtap="onNext">{{curIdx === list.length - 1 ? '下一步·我的 ›' : '下一题 ›'}}</view>
 </view>

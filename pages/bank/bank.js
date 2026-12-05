@@ -7,16 +7,15 @@ const feedback = require('../../utils/feedback.js');
 const NO = {};
 questions.forEach((q, i) => { NO[q.id] = i + 1; });
 
-// 分类短名（tab 空间有限，完整名保留在题卡信息里）
-const CAT_SHORT = { perpTalk: '永续', matchTalk: '撮合' };
+// 分类短名（6 个胶囊一行，压到 2 字；完整名保留在题卡信息里）
+const CAT_SHORT = { perp: '永续', match: '撮合', idem: '幂等', wal: '日志', ledger: '账本' };
 
 Page({
   data: {
     activeCat: 'all',  // 当前题型：'all' = 全部
-    // 题型平铺 tab：全部 + 两个分类，点击即切换
-    catTabs: [{ id: 'all', name: '全部', count: questions.length, color: '#2c4d79' },
-      ...categories.map(c => ({ id: c.id, name: CAT_SHORT[c.id] || c.name, count: c.count,
-        color: store.CAT_COLORS[c.id] || '#57606a' }))],
+    // 分类胶囊：全部 + 各分类，点击即切换（纯文字，无色点）
+    catTabs: [{ id: 'all', name: '全部', count: questions.length },
+      ...categories.map(c => ({ id: c.id, name: CAT_SHORT[c.id] || c.name, count: c.count }))],
     list: [],      // 当前筛选下的题目序列
     curIdx: 0,     // 当前显示第几题
     cur: null,     // 当前题（渲染用）
@@ -34,7 +33,7 @@ Page({
     this.refresh(true);
   },
 
-  // 当前筛选下的题目池（单选分类，'all' = 全部）
+  // 当前筛选下的题目池（按分类筛选）
   pool() {
     const { activeCat } = this.data;
     return questions.filter(q => activeCat === 'all' || q.cat === activeCat);
@@ -109,11 +108,8 @@ Page({
     store.setState(id, st === 'none' ? '' : st);
     // 更新当前题状态 + 顶部总进度统计（跟随筛选范围）
     const map = store.getProgress();
-    const list = this.buildList();
-    const idx = this.data.curIdx;
     this.setData({
-      cur: list[idx],
-      list,
+      cur: { ...this.data.cur, state: st === 'none' ? '' : st },
       stats: store.statsOf(this.pool(), map),
     });
   },

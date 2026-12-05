@@ -1,4 +1,4 @@
-/**app.wxss —— 「链上面试官」全局主题：藏青主色 + 纸感浅底**/
+/**app.wxss —— 「链上面试官」全局主题：墨黑主色 + 纸感浅底**/
 page {
   height: 100vh;
   display: flex;
@@ -44,8 +44,8 @@ page {
   box-sizing: border-box;
 }
 .chip.active {
-  background: #2c4d79;
-  border-color: #2c4d79;
+  background: #24292f;
+  border-color: #24292f;
   color: #ffffff;
   font-weight: 600;
 }
@@ -70,8 +70,8 @@ page {
   height: 44rpx;
   padding: 0 12rpx;
   border-radius: 10rpx;
-  background: #eef2f7;
-  color: #2c4d79;
+  background: #f6f8fa;
+  color: #24292f;
   font-size: 22rpx;
   font-weight: 700;
   text-align: center;
@@ -96,7 +96,7 @@ page {
   font-size: 20rpx;
   padding: 2rpx 12rpx;
   border-radius: 8rpx;
-  background: #eef2f7;
+  background: #f6f8fa;
   color: #57606a;
 }
 .badge.known { background: #dafbe1; color: #1a7f37; }
@@ -116,7 +116,7 @@ page {
 .atext {
   font-size: 28rpx;
   line-height: 1.75;
-  color: #43506b;
+  color: #57606a;
 }
 .acts {
   display: flex;
@@ -136,7 +136,7 @@ page {
   font-size: 24rpx;
   box-sizing: border-box;
 }
-.act.primary { background: #2c4d79; border-color: #2c4d79; color: #ffffff; font-weight: 600; }
+.act.primary { background: #24292f; border-color: #24292f; color: #ffffff; font-weight: 600; }
 .act.warn { background: #fff8e6; border-color: #e3c27a; color: #9a6700; }
 .act.ghost { color: #9aa4b2; border-style: dashed; }
 
@@ -145,7 +145,7 @@ page {
   margin-top: 40rpx;
   padding: 26rpx 0;
   border-radius: 999rpx;
-  background: #2c4d79;
+  background: #24292f;
   color: #ffffff;
   font-size: 32rpx;
   font-weight: 700;
@@ -153,8 +153,8 @@ page {
 }
 .bigbtn.ghost {
   background: #ffffff;
-  color: #2c4d79;
-  border: 2rpx solid #2c4d79;
+  color: #24292f;
+  border: 2rpx solid #24292f;
 }
 
 /* 空态 */
@@ -175,7 +175,7 @@ page {
 .bar > .fill {
   height: 100%;
   border-radius: 999rpx;
-  background: linear-gradient(90deg, #2c4d79, #5e8ab4);
+  background: linear-gradient(90deg, #24292f, #57606a);
 }
 
 /* 导航栏藏青主题：返回箭头随 color 属性变白（组件 apply-shared 可被页面样式覆盖） */

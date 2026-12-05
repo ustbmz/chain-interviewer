@@ -1,4 +1,4 @@
-<navigation-bar title="模拟面试" back="{{true}}" background="#2c4d79" color="white"></navigation-bar>
+<navigation-bar title="模拟面试" back="{{true}}" background="#24292f" color="white"></navigation-bar>
 <scroll-view class="scrollarea" scroll-y type="list" bounces="{{false}}">
   <view class="wrap">
 

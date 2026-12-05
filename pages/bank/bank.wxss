@@ -1,13 +1,14 @@
 /**bank.wxss**/
 
-/* ===== 题型平铺 tab（分段控件，点击即切换）===== */
-.cattabs {
+/* ===== 筛选区：分类胶囊（独立框） ===== */
+.filters {
   margin-top: 20rpx;
+}
+.cattabs {
   display: flex;
-  gap: 6rpx;
-  padding: 6rpx;
-  background: #eaeef4;
-  border-radius: 16rpx;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 1rpx 2rpx rgba(31, 35, 40, .04), 0 8rpx 20rpx rgba(140, 149, 159, .14);
 }
 .ctab {
   flex: 1;
@@ -15,54 +16,35 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10rpx;
-  padding: 18rpx 8rpx;
-  border-radius: 12rpx;
-  background: transparent;
+  padding: 18rpx 6rpx;
+  background: #ffffff;
   transition: background .18s ease, box-shadow .18s ease;
 }
 .ctab.on {
-  background: var(--tab-color);
-  box-shadow: 0 4rpx 12rpx rgba(31, 35, 40, .14);
-}
-.ctab-dot {
-  flex: none;
-  width: 14rpx;
-  height: 14rpx;
-  border-radius: 50%;
-  background: var(--tab-color);
-}
-.ctab.on .ctab-dot {
   background: #ffffff;
 }
 .ctab-name {
-  font-size: 26rpx;
+  font-size: 24rpx;
   color: #57606a;
   font-weight: 500;
   white-space: nowrap;
 }
 .ctab.on .ctab-name {
-  color: #ffffff;
+  font-size: 30rpx;
+  color: #1f2328;
   font-weight: 700;
 }
-.ctab-n {
-  flex: none;
-  font-size: 20rpx;
-  line-height: 1;
-  padding: 4rpx 10rpx;
-  border-radius: 999rpx;
-  background: rgba(31, 35, 40, .06);
-  color: #8b949e;
+/* bank 页的「已掌握 / 清除」按钮：图标与文字横向排列 */
+.qcard .acts .act {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.ctab.on .ctab-n {
-  background: rgba(255, 255, 255, .24);
-  color: #ffffff;
-}
-
 
 /* ===== 单题模式 ===== */
 .qcard {
   margin-top: 24rpx;
+  box-shadow: 0 1rpx 2rpx rgba(31, 35, 40, .04), 0 8rpx 20rpx rgba(140, 149, 159, .14);
 }
 .qmeta {
   display: flex;
@@ -94,7 +76,7 @@
   display: block;
   font-size: 28rpx;
   line-height: 1.75;
-  color: #43506b;
+  color: #57606a;
 }
 
 /* ===== 切题滑动动画 ===== */
@@ -120,37 +102,83 @@
   gap: 14rpx;
   padding: 16rpx 24rpx;
   padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
-  background: rgba(44, 77, 121, .13);
-  border-top: 1rpx solid rgba(44, 77, 121, .22);
+  background: rgba(36, 41, 47, .13);
+  border-top: 1rpx solid rgba(36, 41, 47, .22);
 }
 .bbtn {
   flex: 1;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 20rpx 0;
   border-radius: 999rpx;
-  border: 1rpx solid rgba(44, 77, 121, .28);
+  border: 1rpx solid rgba(36, 41, 47, .28);
   background: #ffffff;
-  color: #2c4d79;
+  color: #24292f;
   font-size: 27rpx;
   font-weight: 600;
   box-sizing: border-box;
 }
 .bbtn.quiz {
-  background: #2c4d79;
-  border-color: #2c4d79;
+  background: #24292f;
+  border-color: #24292f;
   color: #ffffff;
 }
 .bbtn.off {
   color: #c3ccd6;
-  border-color: rgba(44, 77, 121, .12);
+  border-color: rgba(36, 41, 47, .12);
   font-weight: 400;
 }
 
+/* 头部卡片：口号列 + 右侧答对题数（与品牌列垂直居中）；底边即进度条 */
+.card.hero {
+  display: flex;
+  align-items: center;
+  position: relative;
+  box-shadow: 0 1rpx 2rpx rgba(31, 35, 40, .04), 0 8rpx 20rpx rgba(140, 149, 159, .14);
+}
+/* 头部底边进度条：容器与卡片同圆角，灰线/黑条被卡片真实圆弧裁切出弧形端点 */
+.cat-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 20rpx;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cat-progress-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3rpx;
+  background: #eaeef2;
+}
+.cat-progress-fill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3rpx;
+  width: 0;
+  background: #24292f;
+  border-radius: 999rpx;
+  transition: width .3s ease;
+}
 .hero-brand {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 14rpx;
-  min-width: 0;
+}
+.hero-count {
+  flex: none;
+  margin-left: 12rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #57606a;
 }
 .hero-logo {
   width: 56rpx;
@@ -158,28 +186,38 @@
   flex: none;
   border-radius: 12rpx;
 }
+.hero-col {
+  min-width: 0;
+}
 .hero-title {
   font-size: 34rpx;
   font-weight: 700;
-  color: #2c4d79;
+  color: #24292f;
 }
 .hero-sub {
-  margin-top: 8rpx;
+  margin-top: 4rpx;
   font-size: 24rpx;
   color: #9aa4b2;
 }
-.hero-stats {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin: 24rpx 0 12rpx;
+/* ===== 按钮线性图标：单色，贴合墨黑浅底主题 ===== */
+.ico {
+  display: inline-block;
+  flex: none;
+  width: 26rpx;
+  height: 26rpx;
+  margin-right: 10rpx;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
 }
-.hs-main {
-  font-size: 28rpx;
-  font-weight: 600;
-  color: #1f2328;
+.ico-check {
+  background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAByUlEQVR42u1awZHDIAx0CZRACZTgEu53X73zohOXkBJcgktICS6BEu7IjG7mxoOMkIA7kzz25YB3sSRWkOkTbtOVMb0FDCzARcwI998F2AgfsUbsEV8EdvyNxzF/LgAithPCOWw4R3cBz7B4KIgf8cA5mwswEUtF4kcs+I4mAixj1Xck4X8l8A88PtsZX8PWFvCsIuHkpffCSuNwDDVf4M7HXXmK/KqsJhbnoERYrQBDhE3QVo9ENQtEOBmNgEXzeQUbXyASWyRg7kg+J2KWCEiFDnTwN0CEUpEAIBK2l0lbuYtHTZCyB7YBUYPE5kR1StkOlgBL1PnW8X5M1jtnEVMT+8RA1ylZj785PvccAWvCHvQgn3rPnsvDiTFo6UCeKs9LTmTqJdnP1ok8Fc6nAlzJJhLxgWhBntpM3ZmAuUDAxvQsUvIsPlIBjmm8NORFArghZE6aEVOJvCiESpIYMv1tqGAGi5O4tIxCQb8rcbKiMlq6kUEj8uKNTGIloAF5sZWQmjmo3ACJzZzGTkMl8io7rW1oXIWzT3VDc/mWcoim/vLHKkMcbF3+aHGIw90hjteHuOAY4oppmEu+Ya5Zh7nofv9X4mUFfAM9x5DYMW28OwAAAABJRU5ErkJggg==');
 }
-.hs-dim {
-  font-size: 22rpx;
-  color: #9aa4b2;
+.act.primary .ico-check {
+  background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAABv0lEQVR42u1a0Y3DIAzNCIzACIyQEW4ERmATRugIGSEjdARGYASOSj7pFOHE2EAvXJH81QDvgW2eoUtKabmzLR8CExMw2VYw89cJ6Gwu25YtJLwF+MZBn7cTsNn2xG87jDGcwMstnqlde8KY3QmobD71ax7m6EJAE1Y9AAj3K4B/zMFvgbAbujWBVxaJJ5M+KjONgT5Yi9TxqCuPgd+E2UTDGBgJLSWgELeJ0uxRyGYRcSclIeAl28s4+CIS2CwC60DwVyRWDoGS69gB+sYirlRFwCIBO0qkbdTFwwYoyQPdAagCYGshO5VkB4mARvJ8b38/BuuDsoilgV2hoxkUrMdvjs1RCGwFeTACfGmecBWHC6GTHwAeS8/+imRpksttGwQec+dTAqbmEMn2BdYDPHaYmjMCawWBnahZuOBJeLgEDFF4ScCzCFBdSJ0UI6oReJYL1QSxvahvpeBZQVybRm1FvctRsqw0WnuQ2U7g2QcZR0rYDuDZUoIr5mzjAogt5iRy2jYCL5LT0oLGNLj7FBc0ty8ppyjqb3+tMsXF1u2vFqe43J3ien2KB44pnpimeeSb5pl1mofuz38l/i2Bb6YjTdfP4JkfAAAAAElFTkSuQmCC');
+}
+.ico-mic {
+  width: 28rpx;
+  height: 28rpx;
+  background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAABV0lEQVR42u2ZgQ2EIAwAHYERGMERGKUjOAKbMIIjOIIjOMKPwPsJ5AmpPkr74n+bNDGmgR60tWDnve/urJ0ACIAACACmw6qzf8sc3jUPoDLHc5mDTbMA0fnHqrCqDgrhXYRoEmBInFcbuxMhhhYB4urDjg1Q7wIlQBS9Y6MTu2YBqOwEQAAEQAAEQAAE4GdaiVwUQzOnkHnYAAxDO204AZZsYGA40EA2x0IJMGaDjwxHytI5TgEA4owmPNRrZHygBMASzBFWMFdYKKrKqCtM5qNqahbnyETYNr8Ss69wvk+SuzQ8qz5kdgPCnFx5zHnL/SWeNiqMK1w5vRGOPozN3kp8KpVjqCAm2KrwDEiprL61q7lCnDydTGevHGsriCVw3vqLu9G9mN4Td6TafKOdVkmcL4jDS5IfZDfUnD8fDneWAnBCgSCJ4UoAKhGAvw0h+U8sAHcHeALu2EbLUJxkxQAAAABJRU5ErkJggg==');
 }

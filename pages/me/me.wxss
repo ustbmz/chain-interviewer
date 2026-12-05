@@ -15,7 +15,7 @@
   margin-top: 16rpx;
   font-size: 34rpx;
   font-weight: 700;
-  color: #2c4d79;
+  color: #24292f;
 }
 .brand-sub {
   margin-top: 4rpx;
@@ -30,7 +30,7 @@
   text-align: center;
   font-size: 26rpx;
   font-weight: 600;
-  color: #2c4d79;
+  color: #24292f;
   background: #ffffff;
   border: 1rpx solid #d0d7de;
   border-radius: 999rpx;
@@ -44,7 +44,7 @@
 .total-pct {
   font-size: 72rpx;
   font-weight: 700;
-  color: #2c4d79;
+  color: #24292f;
   line-height: 1.1;
 }
 .total-label {
@@ -89,7 +89,7 @@
   align-items: center;
   gap: 12rpx;
   font-size: 26rpx;
-  color: #43506b;
+  color: #57606a;
 }
 .dot {
   width: 16rpx;
@@ -111,7 +111,7 @@
 .about-title {
   font-size: 30rpx;
   font-weight: 700;
-  color: #2c4d79;
+  color: #24292f;
 }
 .about-line {
   margin-top: 12rpx;
