@@ -46,7 +46,6 @@ Page({
       no: NO[q.id],
       q: q.q,
       a: mdLite(q.a),
-      levelName: store.LEVELS[q.level],
       catName: q.catName,
       hot: q.hot || 0,
       color: store.CAT_COLORS[q.cat] || '#57606a',

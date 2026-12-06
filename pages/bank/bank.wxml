@@ -37,9 +37,8 @@
       >
         <view class="qmeta">
           <text class="qnum" style="color: {{cur.color}}">No.{{cur.no}}</text>
-          <text wx:if="{{cur.hot === 2}}" class="badge hot-2">🔥 必问</text>
-          <text wx:elif="{{cur.hot === 1}}" class="badge hot-1">⭐ 高频</text>
-          <text class="badge">{{cur.levelName}}</text>
+          <text wx:if="{{cur.hot === 2}}" class="badge hot-2">必问</text>
+          <text wx:elif="{{cur.hot === 1}}" class="badge hot-1">高频</text>
           <text class="catname">{{cur.catName}}</text>
           <text wx:if="{{cur.state === 'known'}}" class="badge known">已掌握</text>
           <text wx:if="{{cur.state === 'review'}}" class="badge review">待复习</text>
@@ -52,7 +51,7 @@
 
         <view class="acts">
           <view class="act {{cur.state === 'known' ? 'primary' : ''}}" data-id="{{cur.id}}" data-st="known" bindtap="onMark"><view class="ico ico-check"></view>已掌握</view>
-          <view class="act ghost" data-id="{{cur.id}}" data-st="none" bindtap="onMark">清除</view>
+          <view class="act ghost {{cur.state === 'known' ? 'strong' : ''}}" data-id="{{cur.id}}" data-st="none" bindtap="onMark"><view class="ico ico-clear"></view>清除</view>
         </view>
       </view>
     </block>

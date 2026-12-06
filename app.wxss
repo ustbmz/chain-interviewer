@@ -21,7 +21,7 @@ page {
 /* 卡片 */
 .card {
   background: #ffffff;
-  border-radius: 20rpx;
+  border-radius: 10rpx;
   padding: 28rpx;
   box-sizing: border-box;
 }
@@ -66,10 +66,9 @@ page {
 }
 .qnum {
   flex: none;
-  min-width: 56rpx;
+  min-width: 88rpx;
   height: 44rpx;
   padding: 0 12rpx;
-  border-radius: 10rpx;
   background: #f6f8fa;
   color: #24292f;
   font-size: 22rpx;
@@ -93,16 +92,21 @@ page {
   gap: 8rpx;
 }
 .badge {
-  font-size: 20rpx;
-  padding: 2rpx 12rpx;
-  border-radius: 8rpx;
+  min-width: 88rpx;
+  height: 44rpx;
+  line-height: 44rpx;
+  padding: 0 12rpx;
+  box-sizing: border-box;
+  font-size: 22rpx;
+  font-weight: 700;
+  text-align: center;
   background: #f6f8fa;
   color: #57606a;
 }
 .badge.known { background: #dafbe1; color: #1a7f37; }
 .badge.review { background: #fff3d4; color: #9a6700; }
-.badge.hot-2 { background: #ffebe9; color: #a40e26; font-weight: 600; }
-.badge.hot-1 { background: #fff8e5; color: #9a6700; font-weight: 600; }
+.badge.hot-2 { background: #ffebe9; color: #a40e26; }
+.badge.hot-1 { background: #fff8e5; color: #9a6700; }
 .hint {
   margin-top: 14rpx;
   font-size: 22rpx;
@@ -138,7 +142,7 @@ page {
 }
 .act.primary { background: #24292f; border-color: #24292f; color: #ffffff; font-weight: 600; }
 .act.warn { background: #fff8e6; border-color: #e3c27a; color: #9a6700; }
-.act.ghost { color: #9aa4b2; border-style: dashed; }
+.act.ghost { color: #9aa4b2; border-color: #d0d7de; }
 
 /* 主按钮 */
 .bigbtn {

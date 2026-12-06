@@ -14,15 +14,90 @@
   font-size: 22rpx;
   color: #9aa4b2;
 }
+/* ===== 准备页：面试邀请卡 ===== */
+/* scroll-view 内容垂直居中：flex + auto margin 绕开滚动容器限制 */
+.scroll-center {
+  display: flex;
+  flex-direction: column;
+}
+.scroll-center > .wrap {
+  margin: auto 0;
+}
+.idle {
+  margin-top: 0;
+}
+/* 图标与标题左右并排，图标贴标题左侧 */
+.idle-head {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+.idle-headcol {
+  flex: 1;
+  min-width: 0;
+}
+.idle-logo {
+  flex: none;
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 22rpx;
+  background: #f6f8fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.idle-logo-ico {
+  width: 48rpx;
+  height: 48rpx;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAABcElEQVR42u2Z0RGDIAyGHYEReOhLn9oRGIURHMFNGMERGKEjOEJHoNgLd9SCIsSKNg//nddyJB8JMWBjjGmOrIYACIAACOBLl+uttXpYGdD43FYPYJ1kE8enGv9jNQM4559W0oqDJPz2hqgSANLGOc8i0XEQbY0AbvXlzBiJHQVMAJfnfGYMd+OqBcAaRwAEQAAEQAAEQACnaSUCfT3DbuagW/2wsyWAwG6nxzm3BBgmk0vsA40XHacBE6CfTN5jHylTbeQCyIAzHOtQ72/upSjnArCAAYVYwVRKoSgqoxEjAsF5UbI4awyFwjxuzHuB83dvcyelZ9GLzE7cRSBE5sqHnO82fRNbAzpSYVTKykEkVWQOvXkrkVAqe6haAsYyeJaBUll8a1dyhahnnFkrnXvlWFpBOgTnu1270YWcnpNaU21+0U4zL8+HgMODtz9YdeeBpQ72cF9oDgEQafLWSu4JgFJGCeBvU4i+ExPACQBeSusg59dRJ0IAAAAASUVORK5CYII=');
+}
 .idle-title {
   font-size: 36rpx;
   font-weight: 700;
   color: #24292f;
 }
 .idle-sub {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #9aa4b2;
+}
+.idle-steps {
+  margin-top: 32rpx;
+  padding: 22rpx 24rpx;
+  background: #f6f8fa;
+  border-radius: 10rpx;
+}
+.idle-step {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  font-size: 25rpx;
+  line-height: 1.5;
+  color: #57606a;
+}
+.idle-step + .idle-step {
   margin-top: 14rpx;
-  font-size: 26rpx;
-  line-height: 1.7;
+}
+.step-num {
+  flex: none;
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  background: #24292f;
+  color: #ffffff;
+  font-size: 20rpx;
+  font-weight: 700;
+  line-height: 34rpx;
+  text-align: center;
+}
+.idle-label {
+  margin: 32rpx 0 14rpx;
+  font-size: 23rpx;
+  font-weight: 600;
   color: #57606a;
 }
 .meta {
@@ -46,9 +121,6 @@
   text-align: center;
   padding: 60rpx 40rpx;
 }
-.done-emoji {
-  font-size: 80rpx;
-}
 .done-title {
   margin-top: 16rpx;
   font-size: 34rpx;
@@ -67,3 +139,15 @@
   line-height: 1.7;
   color: #9aa4b2;
 }
+
+/* 答题按钮图标：white-check 用于 primary，amber-x 用于 warn */
+.qcard .acts .act { display: flex; align-items: center; justify-content: center; }
+.qcard .acts .act .ico { display: inline-block; flex: none; width: 26rpx; height: 26rpx; margin-right: 10rpx; background: no-repeat center/contain; }
+.qcard .acts .act.primary .ico { background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAABv0lEQVR42u1a0Y3DIAzNCIzACIyQEW4ERmATRugIGSEjdARGYASOSj7pFOHE2EAvXJH81QDvgW2eoUtKabmzLR8CExMw2VYw89cJ6Gwu25YtJLwF+MZBn7cTsNn2xG87jDGcwMstnqlde8KY3QmobD71ax7m6EJAE1Y9AAj3K4B/zMFvgbAbujWBVxaJJ5M+KjONgT5Yi9TxqCuPgd+E2UTDGBgJLSWgELeJ0uxRyGYRcSclIeAl28s4+CIS2CwC60DwVyRWDoGS69gB+sYirlRFwCIBO0qkbdTFwwYoyQPdAagCYGshO5VkB4mARvJ8b38/BuuDsoilgV2hoxkUrMdvjs1RCGwFeTACfGmecBWHC6GTHwAeS8/+imRpksttGwQec+dTAqbmEMn2BdYDPHaYmjMCawWBnahZuOBJeLgEDFF4ScCzCFBdSJ0UI6oReJYL1QSxvahvpeBZQVybRm1FvctRsqw0WnuQ2U7g2QcZR0rYDuDZUoIr5mzjAogt5iRy2jYCL5LT0oLGNLj7FBc0ty8ppyjqb3+tMsXF1u2vFqe43J3ien2KB44pnpimeeSb5pl1mofuz38l/i2Bb6YjTdfP4JkfAAAAAElFTkSuQmCC'); }
+.qcard .acts .act.warn .ico { background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACVUlEQVR42t1aO47CMBBNQwFIFGmpUnEAKko6eq6AtBJ9Si5BFe0N0lCs0tBwg70CTeqVKFIusGP0WLHgmdgOYWVHeuI3Hr+x5+MPUdTweX+LuoQJISXkhE9CSfgiHPBa4vscckq+G/3XQ51HIJGB3IlwtsAJ7TLoeSnxGWHnQFoyZge9rZIfETZPJK4zROkftUF+AV8+vwCqn8WziHcIa4dR/yZUCOIKn21nQ/XbaZpdcsMOFcktMsyUkBBiwgCvCb5PIVcZ6s2dshVG3oT8HqSGlvqHaLc3NKJja8DaYMRXaoQbuugAeupmZG0bsJLPq4I0fnKSGEOvFBML01QpZZsP5dMtpekY+qXsNKorUpsa8r2WC2WvxogNW+xQCU+C28Qvqvax4E6K34wb/Z0QsGNNmzmhAOaWJMW2iAkusHcPs4AFFTf6K4bA8UZGvV8akl9q2uqMWAmzMLkXzoQ8P9AoLzSytUZoyF9RMCmWqxPZfcUtGcGUIVIw8qwRAnmtAWiTMvLlb4UW3KfiKqzGhUQjasgfuRhCxa5ENxKs3Dq6wx8jTOWEfraidwhrntQhIB/INSFfM8D5VYDLuVPHrHJP0pk89E+F2nQRKJn1fGKR1yUjnMlDd8LsJ8rLKpVZ+1S2ldfQCCvyN5W5YtZG/Qi7pvsfDy5L5Wf4PFMPeI4hzID3MeB9FvK+Dnhfib1fC/m9GvV+PxDKjszvPbH3pxJBnAt5fzIXxNloEKfTQdwPeH9DE8QdWRC3lMHcEwdxUx/EfyWC+beKweyo7NVHGu3jcyvPD/ZP3zcS8P5pAAAAAElFTkSuQmCC'); }
+/* 结束页靶心图标 */
+.done-ico { width: 88rpx; height: 88rpx; margin: 0 auto; background: no-repeat center/contain; background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACdElEQVR42u1ZoY7CQBBtg8DVcBX4M6daga6tq0Eh65uQoPsJiPsFBAYJHwCuguRkRb8AB4JgSHo3m4zYm0xLF8rd7V43eQlpZ4c3s29ntq1ldaMb3WhlvL55A0AISAFLwBawR2zxWoo2g79Cug8YA9aAE+CzIU44R8zt/wbxHiAG5Aqkq5Cjr95PkfdQElWESsARUAA+EAVeK2vmCZ/es8nHFVK5AnaAKcAHOAAbYCFsvOajzQ7ncNKKn0U+ZTIoSCyQmIovC+csmEDEf6TPIE+zJaQRtOA7QF/Uf9qmbGjmReacmuy6gBGWzBB/u1WrhPJaMCsRt7FhqebfhaYZW0FwBsgAZyajZ7wnbFxmvo2+6Z7wHimVWybzNmMnSB0USucB5/SYIBZMderdKx2qeYfJ+uaBHrChq4FyonsivqfD5qTaBAz5jCEl6v0KkAAiRILXjox9xgQRkOqUK3VsbPHfpMPIZsOU1DlgWON3iDZXZiWonKiUxioBrAkxn9yfMVmPFPxHzGrMiI1PAl2rnCrlyrOTyx9K50ACjO7YYxEheJClhOV4RyrSoInjkGRmeiP78xpfLwI19+c3VmFK7oeqXbeU5YNZyYh0hoyPCeAi2Ynfk4o9cSQbmsqoVOrO+OAhE3SIfOQmtaogX1U2uSBWpNm5pKTKAS6bBCA3r0JuXHgkkAklzPxLTQAXxj4hNiPS2Aq5qTUJYE+aV93+iBjN32peL8xmZnWOkpWb2v5fBKC9hLTfxNqXUe0bmd5HCe0Pc6Ycp/V+oNH+kdKIh3rtX6sY8WLLiFeLRrzcNeL1uhEfOIz4xGTERz5jPrN2oxsGjC+HuYstfpvTqAAAAABJRU5ErkJggg=='); }
+/* 面试模块按钮：圆角统一 10rpx，与题库页一致 */
+.bigbtn { border-radius: 10rpx; }
+.chip { border-radius: 10rpx; }
+.act { border-radius: 10rpx; }

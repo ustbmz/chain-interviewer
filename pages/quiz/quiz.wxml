@@ -1,11 +1,24 @@
 <navigation-bar title="模拟面试" back="{{true}}" background="#24292f" color="white"></navigation-bar>
-<scroll-view class="scrollarea" scroll-y type="list" bounces="{{false}}">
+<scroll-view class="scrollarea {{phase === 'idle' ? 'scroll-center' : ''}}" scroll-y type="list" bounces="{{false}}">
   <view class="wrap">
 
     <!-- 准备 -->
     <view wx:if="{{phase === 'idle'}}" class="card idle">
-      <view class="idle-title">来一场模拟面试？</view>
-      <view class="idle-sub">面试官从题库里随机抽题：优先你还没刷过的，其次待复习。先自己想答案，再对照解析，最后自己判断记没记住。</view>
+      <view class="idle-head">
+        <view class="idle-logo"><view class="idle-logo-ico"></view></view>
+        <view class="idle-headcol">
+          <view class="idle-title">来一场模拟面试？</view>
+          <view class="idle-sub">像真实面试一样，先作答，再对照解析。</view>
+        </view>
+      </view>
+
+      <view class="idle-steps">
+        <view class="idle-step"><text class="step-num">1</text><text>随机抽题，优先你没刷过和待复习的</text></view>
+        <view class="idle-step"><text class="step-num">2</text><text>先想好答案，再看参考答案</text></view>
+        <view class="idle-step"><text class="step-num">3</text><text>自己判断记没记住，结果计入进度</text></view>
+      </view>
+
+      <view class="idle-label">本次题数</view>
       <view class="chips">
         <view
           wx:for="{{sizes}}"
@@ -28,9 +41,8 @@
 
       <view class="card qcard">
         <view class="meta">
-          <text wx:if="{{queue[idx].hot === 2}}" class="badge hot-2">🔥 必问</text>
-          <text wx:elif="{{queue[idx].hot === 1}}" class="badge hot-1">⭐ 高频</text>
-          <text class="badge">{{queue[idx].levelName}}</text>
+          <text wx:if="{{queue[idx].hot === 2}}" class="badge hot-2">必问</text>
+          <text wx:elif="{{queue[idx].hot === 1}}" class="badge hot-1">高频</text>
           <text class="badge">{{queue[idx].catName}}</text>
         </view>
         <text class="qq">{{queue[idx].q}}</text>
@@ -41,8 +53,8 @@
           <view class="ans-head">参考答案</view>
           <text class="atext">{{queue[idx].a}}</text>
           <view class="acts">
-            <view class="act primary" data-st="known" bindtap="onMark">😄 记住了</view>
-            <view class="act warn" data-st="review" bindtap="onMark">😅 没记住</view>
+            <view class="act primary" data-st="known" bindtap="onMark"><view class="ico"></view>记住了</view>
+            <view class="act warn" data-st="review" bindtap="onMark"><view class="ico"></view>没记住</view>
           </view>
         </view>
       </view>
@@ -50,7 +62,7 @@
 
     <!-- 收尾 -->
     <view wx:if="{{phase === 'done'}}" class="card done">
-      <view class="done-emoji">🎯</view>
+      <view class="done-ico"></view>
       <view class="done-title">这一轮结束</view>
       <view class="done-num">记住了 {{counts.known}} / {{queue.length}}</view>
       <view class="done-sub">标「没记住」的 {{counts.review}} 题已放进待复习，下一轮会优先出现。</view>

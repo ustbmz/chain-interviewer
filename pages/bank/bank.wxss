@@ -2,13 +2,14 @@
 
 /* ===== 筛选区：分类胶囊（独立框） ===== */
 .filters {
-  margin-top: 20rpx;
+  margin-top: 28rpx;
 }
 .cattabs {
   display: flex;
   background: #ffffff;
   overflow: hidden;
-  box-shadow: 0 1rpx 2rpx rgba(31, 35, 40, .04), 0 8rpx 20rpx rgba(140, 149, 159, .14);
+  border-radius: 10rpx;
+  box-shadow: rgba(0, 0, 0, .05) 0 12rpx 48rpx 0, rgba(0, 0, 0, .08) 0 0 0 2rpx;
 }
 .ctab {
   flex: 1;
@@ -39,12 +40,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: 8rpx;
+}
+/* 清除按钮：红边提示这是会抹掉掌握记录的操作 */
+.qcard .acts .act.ghost {
+  color: #9aa4b2;
+}
+.qcard .acts .act.ghost.strong {
+  color: #24292f;
+  font-weight: 600;
 }
 
 /* ===== 单题模式 ===== */
 .qcard {
   margin-top: 24rpx;
-  box-shadow: 0 1rpx 2rpx rgba(31, 35, 40, .04), 0 8rpx 20rpx rgba(140, 149, 159, .14);
+  box-shadow: rgba(0, 0, 0, .05) 0 12rpx 48rpx 0, rgba(0, 0, 0, .08) 0 0 0 2rpx;
 }
 .qmeta {
   display: flex;
@@ -56,7 +66,8 @@
 .catname {
   flex: 1;
   font-size: 22rpx;
-  color: #9aa4b2;
+  font-weight: 700;
+  color: #57606a;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -111,7 +122,7 @@
   align-items: center;
   justify-content: center;
   padding: 20rpx 0;
-  border-radius: 999rpx;
+  border-radius: 10rpx;
   border: 1rpx solid rgba(36, 41, 47, .28);
   background: #ffffff;
   color: #24292f;
@@ -135,7 +146,7 @@
   display: flex;
   align-items: center;
   position: relative;
-  box-shadow: 0 1rpx 2rpx rgba(31, 35, 40, .04), 0 8rpx 20rpx rgba(140, 149, 159, .14);
+  box-shadow: rgba(0, 0, 0, .05) 0 12rpx 48rpx 0, rgba(0, 0, 0, .08) 0 0 0 2rpx;
 }
 /* 头部底边进度条：容器与卡片同圆角，灰线/黑条被卡片真实圆弧裁切出弧形端点 */
 .cat-progress {
@@ -144,7 +155,7 @@
   right: 0;
   top: 0;
   bottom: 0;
-  border-radius: 20rpx;
+  border-radius: 10rpx;
   overflow: hidden;
   pointer-events: none;
 }
@@ -212,6 +223,12 @@
 }
 .ico-check {
   background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAByUlEQVR42u1awZHDIAx0CZRACZTgEu53X73zohOXkBJcgktICS6BEu7IjG7mxoOMkIA7kzz25YB3sSRWkOkTbtOVMb0FDCzARcwI998F2AgfsUbsEV8EdvyNxzF/LgAithPCOWw4R3cBz7B4KIgf8cA5mwswEUtF4kcs+I4mAixj1Xck4X8l8A88PtsZX8PWFvCsIuHkpffCSuNwDDVf4M7HXXmK/KqsJhbnoERYrQBDhE3QVo9ENQtEOBmNgEXzeQUbXyASWyRg7kg+J2KWCEiFDnTwN0CEUpEAIBK2l0lbuYtHTZCyB7YBUYPE5kR1StkOlgBL1PnW8X5M1jtnEVMT+8RA1ylZj785PvccAWvCHvQgn3rPnsvDiTFo6UCeKs9LTmTqJdnP1ok8Fc6nAlzJJhLxgWhBntpM3ZmAuUDAxvQsUvIsPlIBjmm8NORFArghZE6aEVOJvCiESpIYMv1tqGAGi5O4tIxCQb8rcbKiMlq6kUEj8uKNTGIloAF5sZWQmjmo3ACJzZzGTkMl8io7rW1oXIWzT3VDc/mWcoim/vLHKkMcbF3+aHGIw90hjteHuOAY4oppmEu+Ya5Zh7nofv9X4mUFfAM9x5DYMW28OwAAAABJRU5ErkJggg==');
+}
+.ico-clear {
+  background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAABw0lEQVR42u1Zu5HDIBB1eplKoASVoFJUAp0oU3CJkks1mnEDV4JLIHakEnwws9ZgxGf5+E7siZk3Dgyr99BjF8HlcrazHbN9fl1biQ7QHp0sk+ASi4SQeDggoI/qy45AvJf49hAOQY3t/4K4ssUtg7gJFav7DeKNxFCQuAkVu3mnz0OzLoAE1xbwExz+E4i3wd6RUVbPQ6eYTAPxJk+8tVjmgpl3kV9yZgtiLx4RrITnb47gfeFstjrs1OQEHnyvV/5+KGTE38Z7bDrkpEof+VHiDhhjhADxl/EBEV2KAJt1eo28+d+MEQHkZ8v4UbPTzkopntwtWI3A3bHwvCI85B8Q82mnxTV5WAG27QFDCHCKCJA3BTDbtiMmte3yvNFnDBSjFxEI8puFtDGTaxJDArhlYBs5m5uImL6WYmf24xgBpv9Egp91YtHktWcI2zoMCRDYPIwUkUTeUYcERkDUa8sQEUy7NjtjNlnRRSRBBLZmdKH1iBnQRVTXuRT5JD4UBNRtoeoXMZU0Wn0hq34rUfdmrvrtNIkPmuo/KUl81Fd/rELiYKv6o0USh7skjtdJXHCQuGIic8lH5pqVzEX32f5z+wFjuZTjy6gPggAAAABJRU5ErkJggg==');
+}
+.act.ghost.strong .ico-clear {
+  background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAABwklEQVR42u1Zu5HDIBB1eplKILjkolMJlKIS1IkypapAoxJcgksgdqQSfDCz1mDEZ/n4TuyJmTcODKv30GMXweVytrMds31+fbcSHNAenSyT6CUWCSHxcEBAH9WXHYF4J3H1EA5Bje3+griyxS2DuAkVi/8G8UZiKEjchIrdvNPnoVkXQKLXFvATPfwnEG+DvSOjrJ6HTjGZBuJNnnhrscwFM+8iv+TMFsRePCJYCc/fHMG7wtlsddipyQk8+F6v/P1QyIi/jffYdMhJlT7yo8QdMMYIAeIv4wMieIoAm3U6jbz534wRAeRny/hRs9POSime3C1YjcDdsfC8IjzkHxDzaafFNXlYAbbtAUMIcIoIkDcFMNu2Iya17fK80WcMFKMXEQjym4W0MZNrEkMCesvANnI2NxExfS3FzuzXYwSY/hMJftaJRZPXniFs6zAkQGDzMFJEEnlHHRIYAVGvLUNEMO3a7IzZZEUXkQQR2JrBQ+sRM4BHVNe5FPkkPhQE1G2h6hcxlTRafSGrfitR92au+u00iQ+a6j8pSXzUV3+sQuJgq/qjRRKHuySO10lccJC4YiJzyUfmmpXMRffZ/nP7AaiU8wk15MP6AAAAAElFTkSuQmCC');
 }
 .act.primary .ico-check {
   background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAABv0lEQVR42u1a0Y3DIAzNCIzACIyQEW4ERmATRugIGSEjdARGYASOSj7pFOHE2EAvXJH81QDvgW2eoUtKabmzLR8CExMw2VYw89cJ6Gwu25YtJLwF+MZBn7cTsNn2xG87jDGcwMstnqlde8KY3QmobD71ax7m6EJAE1Y9AAj3K4B/zMFvgbAbujWBVxaJJ5M+KjONgT5Yi9TxqCuPgd+E2UTDGBgJLSWgELeJ0uxRyGYRcSclIeAl28s4+CIS2CwC60DwVyRWDoGS69gB+sYirlRFwCIBO0qkbdTFwwYoyQPdAagCYGshO5VkB4mARvJ8b38/BuuDsoilgV2hoxkUrMdvjs1RCGwFeTACfGmecBWHC6GTHwAeS8/+imRpksttGwQec+dTAqbmEMn2BdYDPHaYmjMCawWBnahZuOBJeLgEDFF4ScCzCFBdSJ0UI6oReJYL1QSxvahvpeBZQVybRm1FvctRsqw0WnuQ2U7g2QcZR0rYDuDZUoIr5mzjAogt5iRy2jYCL5LT0oLGNLj7FBc0ty8ppyjqb3+tMsXF1u2vFqe43J3ien2KB44pnpimeeSb5pl1mofuz38l/i2Bb6YjTdfP4JkfAAAAAElFTkSuQmCC');
