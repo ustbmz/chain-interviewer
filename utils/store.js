@@ -1,15 +1,15 @@
 // utils/store.js —— 掌握进度本地存储与统计
-const KEY = 'ci_progress_v4';
+const KEY = 'ci_progress_v6';
 
 const LEVELS = ['', '基础', '进阶', '深水'];
 
 // 分类配色（与复习站面试中心一致）
 const CAT_COLORS = {
-  perp: '#8250df',
+  intro: '#8250df',
   match: '#bf8700',
-  idem: '#1a7f37',
-  wal: '#0969da',
-  ledger: '#cf222e',
+  perp: '#cf222e',
+  chain: '#0969da',
+  fin: '#1a7f37',
 };
 
 function getProgress() {

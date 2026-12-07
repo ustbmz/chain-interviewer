@@ -8,7 +8,7 @@ const NO = {};
 questions.forEach((q, i) => { NO[q.id] = i + 1; });
 
 // 分类短名（6 个胶囊一行，压到 2 字；完整名保留在题卡信息里）
-const CAT_SHORT = { perp: '永续', match: '撮合', idem: '幂等', wal: '日志', ledger: '账本' };
+const CAT_SHORT = { intro: '经历', match: '撮合', perp: '永续', chain: '链上', fin: '金融' };
 
 Page({
   data: {
