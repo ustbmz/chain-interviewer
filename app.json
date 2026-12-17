@@ -1,7 +1,7 @@
 {
   "pages": [
-    "pages/bank/bank",
     "pages/quiz/quiz",
+    "pages/bank/bank",
     "pages/me/me"
   ],
   "window": {

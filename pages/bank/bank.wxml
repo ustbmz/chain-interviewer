@@ -1,4 +1,4 @@
-<navigation-bar title="链上面试官" back="{{false}}" background="#24292f" color="white"></navigation-bar>
+<navigation-bar title="题库回看" back="{{true}}" background="#24292f" color="white"></navigation-bar>
 <scroll-view class="scrollarea" scroll-y type="list" scroll-top="{{scrollTop}}" bounces="{{false}}">
   <view class="wrap">
 
@@ -18,13 +18,15 @@
       </view>
     </view>
 
-    <!-- 筛选：分类胶囊（与头部各自独立） -->
+    <!-- 筛选：与网站面试中心一致的 13 个专题，一层平铺 -->
     <view class="filters">
-      <view class="cattabs">
+      <view class="topics">
         <view wx:for="{{catTabs}}" wx:key="id"
-          class="ctab {{item.id === activeCat ? 'on' : ''}}"
+          class="topic {{item.id === activeCat ? 'on' : ''}}"
           data-id="{{item.id}}" bindtap="chooseCat">
-          <text class="ctab-name">{{item.name}}</text>
+          <view class="topic-dot" style="background: {{item.color}}"></view>
+          <text class="topic-name">{{item.name}}</text>
+          <text class="topic-n">{{item.count}}</text>
         </view>
       </view>
     </view>
@@ -37,6 +39,7 @@
       >
         <view class="qmeta">
           <text class="qnum" style="color: {{cur.color}}">No.{{cur.no}}</text>
+          <text class="qpos">{{curIdx + 1}}/{{list.length}}</text>
           <text wx:if="{{cur.hot === 2}}" class="badge hot-2">必问</text>
           <text wx:elif="{{cur.hot === 1}}" class="badge hot-1">高频</text>
           <text class="catname">{{cur.catName}}</text>
@@ -45,7 +48,9 @@
         </view>
         <view class="qtext">{{cur.q}}</view>
 
-        <view class="qbody">
+        <view wx:if="{{!showA}}" class="reveal" bindtap="onReveal">先自己答，再看参考答案</view>
+        <view wx:else class="qbody">
+          <view class="ans-label">参考答案</view>
           <text class="atext">{{cur.a}}</text>
         </view>
 

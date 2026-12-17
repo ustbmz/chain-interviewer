@@ -1,133 +1,97 @@
-/**me.wxss**/
-/* 品牌标识 */
-.brand {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 16rpx 0 8rpx;
-}
-.brand-logo {
-  width: 112rpx;
-  height: 112rpx;
-  border-radius: 24rpx;
-}
-.brand-name {
-  margin-top: 16rpx;
-  font-size: 34rpx;
-  font-weight: 700;
-  color: #24292f;
-}
-.brand-sub {
-  margin-top: 4rpx;
-  font-size: 22rpx;
-  color: #9aa4b2;
-  letter-spacing: 2rpx;
+/**me.wxss —— 深色科技主题，与首页/答题页一致**/
+
+/* 页面底色：中心向四周发散的冷蓝光晕（与 quiz 页同款） */
+page {
+  background:
+    radial-gradient(circle at 50% 30%, rgba(88, 150, 220, 0.16) 0%, rgba(63, 112, 173, 0.09) 26%, rgba(40, 74, 120, 0.035) 48%, rgba(13, 17, 23, 0) 72%),
+    #0d1117;
+  color: #e6edf3;
 }
 
-.backrow {
-  margin: 4rpx 0 16rpx;
-  padding: 14rpx 0;
-  text-align: center;
-  font-size: 26rpx;
-  font-weight: 600;
-  color: #24292f;
-  background: #ffffff;
-  border: 1rpx solid #d0d7de;
+.wrap {
+  padding: 30rpx 24rpx 36rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  /* min-height 由 JS 注入 scroll-view 实测高度，撑满整屏（Skyline 兼容） */
+}
+
+/* 覆盖全局浅色卡片为深色玻璃卡片 */
+.card {
+  background: rgba(20, 27, 38, 0.92);
+  border: 1rpx solid rgba(140, 180, 225, 0.16);
+  border-radius: 20rpx;
+  padding: 32rpx;
+  box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.28), inset 0 1rpx 0 rgba(255, 255, 255, 0.03);
+}
+
+/* 进度条：深色轨道 + 蓝色发光填充 */
+.bar {
+  height: 16rpx;
   border-radius: 999rpx;
+  background: #1f2a3a;
+  overflow: hidden;
+  box-shadow: inset 0 1rpx 3rpx rgba(0, 0, 0, 0.4);
 }
-.total-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 20rpx;
+.bar > .fill {
+  height: 100%;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #3d6ea8, #6fa8ff);
+  box-shadow: 0 0 14rpx rgba(111, 168, 255, 0.55);
 }
-.total-pct {
-  font-size: 72rpx;
-  font-weight: 700;
-  color: #24292f;
-  line-height: 1.1;
-}
-.total-label {
-  margin-top: 6rpx;
-  font-size: 24rpx;
-  color: #9aa4b2;
-}
-.total-nums {
+
+/* 分类进度卡
+   Skyline 下 scroll-view 内 flex:1 / 百分比高度都不可靠，
+   行高由 JS 按屏高算好后内联注入到每个 .cat-row（见 me.js measureWrap + wxml style） */
+.catcard {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 8rpx;
-}
-.tn {
-  font-size: 24rpx;
-  color: #57606a;
-}
-.tn.green { color: #1a7f37; }
-.tn.amber { color: #9a6700; }
-.tn.dim { color: #9aa4b2; }
-
-.sec-title {
-  font-size: 28rpx;
-  font-weight: 700;
-  color: #1f2328;
-  margin-bottom: 20rpx;
 }
 .cat-row {
-  margin-bottom: 24rpx;
-}
-.cat-row:last-child {
-  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 .cat-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10rpx;
+  margin-bottom: 12rpx;
 }
 .cat-name {
   display: flex;
   align-items: center;
-  gap: 12rpx;
+  gap: 14rpx;
   font-size: 26rpx;
-  color: #57606a;
+  color: #c9d1d9;
 }
 .dot {
   width: 16rpx;
   height: 16rpx;
   border-radius: 50%;
+  flex: none;
 }
 .cat-n {
   font-size: 24rpx;
-  color: #9aa4b2;
+  color: #7d8b9c;
   font-variant-numeric: tabular-nums;
 }
 .bar.thin {
   height: 10rpx;
 }
+.bar.thin > .fill {
+  box-shadow: 0 0 10rpx rgba(140, 180, 225, 0.3);
+}
 
-.about {
-  margin-top: 20rpx;
-}
-.about-title {
-  font-size: 30rpx;
-  font-weight: 700;
-  color: #24292f;
-}
-.about-line {
-  margin-top: 12rpx;
-  font-size: 24rpx;
-  color: #57606a;
-  line-height: 1.7;
-}
-.about-line.dim {
-  color: #9aa4b2;
-}
+/* 清空进度：冷蓝灰幽灵按钮，融入深色科技主题，不喧宾夺主 */
 .clear {
-  margin-top: 24rpx;
+  margin: 28rpx auto 0;
+  width: 320rpx;
   font-size: 24rpx;
-  color: #cf222e;
+  color: #8fa8c8;
   text-align: center;
-  padding: 14rpx 0;
-  border: 1rpx dashed #d0d7de;
-  border-radius: 14rpx;
+  padding: 16rpx 0;
+  border: 1rpx solid rgba(140, 180, 225, 0.22);
+  border-radius: 999rpx;
+  background: rgba(88, 150, 220, 0.04);
 }

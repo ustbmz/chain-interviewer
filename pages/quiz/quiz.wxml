@@ -1,73 +1,112 @@
-<navigation-bar title="模拟面试" back="{{true}}" background="#24292f" color="white"></navigation-bar>
-<scroll-view class="scrollarea {{phase === 'idle' ? 'scroll-center' : ''}}" scroll-y type="list" bounces="{{false}}">
+<navigation-bar title="链上面试官" back="{{false}}" background="#0d1117" color="white">
+  <view wx:if="{{phase === 'playing'}}" slot="left" class="nav-back" bindtap="onBackToSelect" hover-class="sel-press" hover-stay-time="80" aria-role="button" aria-label="返回">
+    <view class="nav-back-arrow"></view>
+    <text class="nav-back-text">返回</text>
+  </view>
+</navigation-bar>
+<scroll-view class="scrollarea" scroll-y type="list" bounces="{{false}}">
   <view class="wrap">
 
-    <!-- 准备 -->
-    <view wx:if="{{phase === 'idle'}}" class="card idle">
-      <view class="idle-head">
-        <view class="idle-logo"><view class="idle-logo-ico"></view></view>
-        <view class="idle-headcol">
-          <view class="idle-title">来一场模拟面试？</view>
-          <view class="idle-sub">像真实面试一样，先作答，再对照解析。</view>
-        </view>
-      </view>
-
-      <view class="idle-steps">
-        <view class="idle-step"><text class="step-num">1</text><text>随机抽题，优先你没刷过和待复习的</text></view>
-        <view class="idle-step"><text class="step-num">2</text><text>先想好答案，再看参考答案</text></view>
-        <view class="idle-step"><text class="step-num">3</text><text>自己判断记没记住，结果计入进度</text></view>
-      </view>
-
-      <view class="idle-label">本次题数</view>
-      <view class="chips">
+    <view wx:if="{{phase === 'select'}}" class="select">
+      <view class="bubble-field" style="height: {{fieldH}}px;">
         <view
-          wx:for="{{sizes}}"
-          wx:key="*this"
-          class="chip {{size === item ? 'active' : ''}}"
-          data-n="{{item}}"
-          bindtap="onSize"
-        >{{item}} 题</view>
+          wx:for="{{bubbles}}"
+          wx:key="key"
+          class="bubble bubble-{{item.kind}}"
+          style="width: {{item.d}}px; height: {{item.d}}px; left: {{item.x}}px; top: {{item.y}}px;"
+          data-id="{{item.id}}"
+          bindtap="onSelectChoice"
+          hover-class="sel-press"
+          hover-stay-time="80"
+        >
+          <view wx:if="{{item.kind === 'hero'}}" class="bubble-ring" style="left: -{{item.ring}}px; top: -{{item.ring}}px; width: {{item.d + item.ring * 2}}px; height: {{item.d + item.ring * 2}}px;"></view>
+          <text class="bubble-name" style="font-size: {{item.fs}}px; width: {{item.tw}}px;">{{item.name}}</text>
+          <text wx:if="{{item.sub}}" class="bubble-sub" style="font-size: {{item.sfs}}px;">{{item.sub}}</text>
+        </view>
       </view>
-      <view class="bigbtn" bindtap="onStart">开始面试</view>
+
+      <view class="sel-links">
+        <text class="quiet" bindtap="onGoBank">题库回看</text>
+        <text class="quiet" bindtap="onGoMe">进度</text>
+      </view>
     </view>
 
-    <!-- 面试中 -->
-    <view wx:if="{{phase === 'playing'}}">
-      <view class="prog">
-        <text class="prog-n">第 {{idx + 1}} / {{queue.length}} 题</text>
-        <text class="prog-dim">记住了 {{counts.known}} · 没记住 {{counts.review}}</text>
-      </view>
-      <view class="bar"><view class="fill" style="width: {{(idx / queue.length) * 100}}%"></view></view>
-
-      <view class="card qcard">
-        <view class="meta">
-          <text wx:if="{{queue[idx].hot === 2}}" class="badge hot-2">必问</text>
-          <text wx:elif="{{queue[idx].hot === 1}}" class="badge hot-1">高频</text>
-          <text class="badge">{{queue[idx].catName}}</text>
-        </view>
+    <view wx:if="{{phase === 'playing' && queue.length}}" class="plain play">
+      <view class="q-card">
+        <view class="q-accent"></view>
+        <view class="q-label"><view class="q-dot"></view><text>面试官提问</text></view>
         <text class="qq">{{queue[idx].q}}</text>
+      </view>
 
-        <view wx:if="{{!queue[idx].showA}}" class="bigbtn" bindtap="onReveal">想好了，看参考答案</view>
+      <view wx:if="{{!queue[idx].showA}}" class="under">
+        <view class="field-head">
+          <text>你的回答</text>
+          <text class="counter">{{written.length}} / 2000</text>
+        </view>
+        <textarea
+          class="type-input"
+          value="{{written}}"
+          bindinput="onTextInput"
+          maxlength="2000"
+          auto-height
+          placeholder="先说结论，再讲实现步骤与关键取舍…"
+          placeholder-class="type-ph"
+        ></textarea>
 
-        <view wx:if="{{queue[idx].showA}}" class="ans">
-          <view class="ans-head">参考答案</view>
-          <text class="atext">{{queue[idx].a}}</text>
-          <view class="acts">
-            <view class="act primary" data-st="known" bindtap="onMark"><view class="ico"></view>记住了</view>
-            <view class="act warn" data-st="review" bindtap="onMark"><view class="ico"></view>没记住</view>
-          </view>
+        <view class="hint-card">
+          <view class="hint-title">回答小提示</view>
+          <view class="hint-row"><text class="hint-i">01</text><text>先给结论，再展开关键机制</text></view>
+          <view class="hint-row"><text class="hint-i">02</text><text>说清数据、状态与异常处理</text></view>
+          <view class="hint-row"><text class="hint-i">03</text><text>最后交代钱和订单停在哪</text></view>
+        </view>
+
+        <view class="compare {{canCompare ? 'ready' : 'disabled'}}" bindtap="onReveal">对照要点 →</view>
+      </view>
+
+      <view wx:if="{{queue[idx].showA}}" class="ans under">
+        <text wx:if="{{queue[idx].written}}" class="mine-text">{{queue[idx].written}}</text>
+
+        <view wx:for="{{queue[idx].points}}" wx:for-item="pt" wx:key="*this" class="point">{{pt}}</view>
+
+        <view class="textrow center">
+          <text class="textbtn" data-st="known" bindtap="onMark">答到了</text>
+          <text class="textbtn" data-st="review" bindtap="onMark">漏了要点</text>
         </view>
       </view>
     </view>
 
-    <!-- 收尾 -->
-    <view wx:if="{{phase === 'done'}}" class="card done">
-      <view class="done-ico"></view>
-      <view class="done-title">这一轮结束</view>
-      <view class="done-num">记住了 {{counts.known}} / {{queue.length}}</view>
-      <view class="done-sub">标「没记住」的 {{counts.review}} 题已放进待复习，下一轮会优先出现。</view>
-      <view class="bigbtn" bindtap="onRestart">再来一轮</view>
-      <view class="bigbtn ghost" bindtap="onBackHome">回题库</view>
+    <view wx:if="{{phase === 'done'}}" class="plain">
+      <view class="missed-title">答完整</view>
+      <view wx:for="{{covered}}" wx:key="id" class="missed-q">{{item.q}}</view>
+      <view wx:if="{{!covered.length}}" class="quiet">无</view>
+
+      <view class="missed-title">漏了要点</view>
+      <view wx:for="{{missed}}" wx:key="id" class="missed-q">{{item.q}}</view>
+      <view wx:if="{{!missed.length}}" class="quiet">无</view>
+
+      <block wx:if="{{skipped.length}}">
+        <view class="missed-title">未自评</view>
+        <view wx:for="{{skipped}}" wx:key="id" class="missed-q">{{item.q}}</view>
+      </block>
+
+      <view class="textbtn" bindtap="onRestart">下一轮</view>
+      <view class="quiet sel-again" bindtap="onBackToSelect">重新选择</view>
+
+      <view class="topics">
+        <view class="topic {{roundTopic === '' ? 'on' : ''}}" bindtap="onPickAll">全部随机</view>
+        <view
+          wx:for="{{topics}}"
+          wx:key="id"
+          class="topic {{roundTopic === item.id ? 'on' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onPickTopic"
+        >{{item.name}}</view>
+      </view>
+
+      <view class="textrow">
+        <text class="quiet" bindtap="onGoBank">题库回看</text>
+        <text class="quiet" bindtap="onGoMe">进度</text>
+      </view>
     </view>
 
   </view>

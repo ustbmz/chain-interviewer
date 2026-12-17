@@ -13,6 +13,11 @@ const CAT_COLORS = {
   idem: '#953800',
   consistency: '#6e7781',
   ops: '#1b7c83',
+  chain: '#0550ae',
+  'chain-eng': '#0a7ea4',
+  go: '#0b7285',
+  dist: '#9a6700',
+  behavior: '#bf3989',
 };
 
 function getProgress() {
@@ -27,7 +32,7 @@ function save(map) {
   try {
     wx.setStorageSync(KEY, map);
   } catch (e) {
-    // 存储异常时静默，进度丢了也不影响刷题
+    // 存储异常时静默，进度丢了也不影响本场面试
   }
 }
 

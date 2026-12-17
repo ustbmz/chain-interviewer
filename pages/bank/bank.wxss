@@ -1,42 +1,59 @@
 /**bank.wxss**/
 
-/* ===== 筛选区：分类胶囊（独立框） ===== */
+/* ===== 筛选区：先分组，再展开专题 ===== */
 .filters {
-  margin-top: 28rpx;
+  margin-top: 20rpx;
 }
-.cattabs {
+.topics {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
-  background: #ffffff;
-  overflow: hidden;
-  border-radius: 10rpx;
-  box-shadow: rgba(0, 0, 0, .05) 0 12rpx 48rpx 0, rgba(0, 0, 0, .08) 0 0 0 2rpx;
+  margin-top: 16rpx;
 }
-.ctab {
-  flex: 0 0 20%;
+.topic {
+  /* 与旧分类宫格同一写法：Skyline 下用 flex-basis 才能稳定两列，calc 宽度会被忽略 */
+  flex: 0 0 48%;
+  width: 48%;
+  margin-bottom: 12rpx;
   box-sizing: border-box;
-  min-width: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 16rpx 4rpx;
+  gap: 10rpx;
+  padding: 16rpx 16rpx;
   background: #ffffff;
-  transition: background .18s ease, box-shadow .18s ease;
+  border-radius: 10rpx;
+  box-shadow: rgba(0, 0, 0, .04) 0 0 0 2rpx;
 }
-.ctab.on {
-  background: #ffffff;
+.topic.on {
+  background: #24292f;
+  box-shadow: none;
 }
-.ctab-name {
+.topic-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  flex: none;
+}
+.topic-name {
+  flex: 1;
+  min-width: 0;
   font-size: 24rpx;
-  color: #57606a;
-  font-weight: 500;
-  white-space: nowrap;
-}
-.ctab.on .ctab-name {
-  font-size: 30rpx;
+  line-height: 1.35;
   color: #1f2328;
-  font-weight: 700;
 }
+.topic-n {
+  flex: none;
+  font-size: 22rpx;
+  color: #9aa4b2;
+}
+.topic.on .topic-name,
+.topic.on .topic-n {
+  color: #ffffff;
+}
+.topic:nth-child(odd) {
+  margin-right: 4%;
+}
+
 /* bank 页的「已掌握 / 清除」按钮：图标与文字横向排列 */
 .qcard .acts .act {
   display: flex;
@@ -239,4 +256,28 @@
   width: 28rpx;
   height: 28rpx;
   background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAABV0lEQVR42u2ZgQ2EIAwAHYERGMERGKUjOAKbMIIjOIIjOMKPwPsJ5AmpPkr74n+bNDGmgR60tWDnve/urJ0ACIAACACmw6qzf8sc3jUPoDLHc5mDTbMA0fnHqrCqDgrhXYRoEmBInFcbuxMhhhYB4urDjg1Q7wIlQBS9Y6MTu2YBqOwEQAAEQAAEQAAE4GdaiVwUQzOnkHnYAAxDO204AZZsYGA40EA2x0IJMGaDjwxHytI5TgEA4owmPNRrZHygBMASzBFWMFdYKKrKqCtM5qNqahbnyETYNr8Ss69wvk+SuzQ8qz5kdgPCnFx5zHnL/SWeNiqMK1w5vRGOPozN3kp8KpVjqCAm2KrwDEiprL61q7lCnDydTGevHGsriCVw3vqLu9G9mN4Td6TafKOdVkmcL4jDS5IfZDfUnD8fDneWAnBCgSCJ4UoAKhGAvw0h+U8sAHcHeALu2EbLUJxkxQAAAABJRU5ErkJggg==');
+}
+
+.qpos {
+  flex: none;
+  font-size: 22rpx;
+  color: #9aa4b2;
+  font-variant-numeric: tabular-nums;
+}
+.reveal {
+  margin-top: 28rpx;
+  padding: 22rpx 0;
+  border-radius: 10rpx;
+  border: 1rpx dashed #d0d7de;
+  background: #f6f8fa;
+  color: #57606a;
+  font-size: 26rpx;
+  font-weight: 600;
+  text-align: center;
+}
+.ans-label {
+  margin-bottom: 12rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #24292f;
 }

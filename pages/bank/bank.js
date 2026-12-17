@@ -7,24 +7,26 @@ const feedback = require('../../utils/feedback.js');
 const NO = {};
 questions.forEach((q, i) => { NO[q.id] = i + 1; });
 
-// 分类短名（9 个胶囊两行，压到 2 字；完整名保留在题卡信息里）
-const CAT_SHORT = {
-  order: '订单', match: '撮合', perp: '永续', funding: '费率',
-  account: '账户', idem: '幂等', consistency: '一致', ops: '性能',
-};
+// 分类与网站面试中心一致：13 个专题，一层平铺，不再分组
+const CAT_TABS = [{ id: 'all', name: '全部', count: questions.length, color: '#24292f' }]
+  .concat(categories.map(c => ({
+    id: c.id,
+    name: c.name,
+    count: questions.filter(q => q.cat === c.id).length,
+    color: store.CAT_COLORS[c.id] || '#57606a',
+  })));
 
 Page({
   data: {
-    activeCat: 'all',  // 当前题型：'all' = 全部
-    // 分类胶囊：全部 + 各分类，点击即切换（纯文字，无色点）
-    catTabs: [{ id: 'all', name: '全部', count: questions.length },
-      ...categories.map(c => ({ id: c.id, name: CAT_SHORT[c.id] || c.name, count: c.count }))],
+    activeCat: 'all',
+    catTabs: CAT_TABS,
     list: [],      // 当前筛选下的题目序列
     curIdx: 0,     // 当前显示第几题
     cur: null,     // 当前题（渲染用）
     anim: '',      // 切题方向动画：next | prev | ''
     stats: { total: 0, known: 0, review: 0, todo: 0, pct: 0 },
     scrollTop: 0,
+    showA: false,  // 题库页先自己答，点开后再看参考答案
   },
 
   onLoad() {
@@ -36,10 +38,11 @@ Page({
     this.refresh(true);
   },
 
-  // 当前筛选下的题目池（按分类筛选）
+  // 当前筛选下的题目池（按网站 13 个专题筛选）
   pool() {
     const { activeCat } = this.data;
-    return questions.filter(q => activeCat === 'all' || q.cat === activeCat);
+    if (activeCat === 'all') return questions;
+    return questions.filter(q => q.cat === activeCat);
   },
 
   buildList() {
@@ -64,10 +67,13 @@ Page({
       const hit = list.findIndex(item => item.id === this.data.cur.id);
       if (hit >= 0) idx = hit;
     }
+    const next = list[idx] || null;
+    const same = keepIdx && this.data.cur && next && this.data.cur.id === next.id;
     this.setData({
       list,
       curIdx: idx,
-      cur: list[idx] || null,
+      cur: next,
+      showA: same ? this.data.showA : false,
       // 顶部统计跟随筛选范围：选了哪个题型就统计哪个分类的题
       stats: store.statsOf(this.pool(), store.getProgress()),
     });
@@ -81,13 +87,12 @@ Page({
     const anim = idx > curIdx ? 'next' : 'prev';
     // 切题后回到页面顶部（0 / 0.01 交替，保证 scroll-top 每次都生效）
     const top = this.data.scrollTop === 0 ? 0.01 : 0;
-    this.setData({ curIdx: idx, cur, scrollTop: top, anim });
+    this.setData({ curIdx: idx, cur, scrollTop: top, anim, showA: false });
     // 动画播完清掉标记，后续原地更新（如标记掌握）不会重播动画
     if (this._animTimer) clearTimeout(this._animTimer);
     this._animTimer = setTimeout(() => this.setData({ anim: '' }), 260);
   },
 
-  // ===== 题型平铺切换 =====
   chooseCat(e) {
     feedback.tap();
     const id = e.currentTarget.dataset.id;
@@ -96,9 +101,27 @@ Page({
     this.refresh();
   },
 
+  onReveal() {
+    if (this.data.showA) return;
+    feedback.tap();
+    this.setData({ showA: true });
+  },
+
   onQuiz() {
     feedback.tap();
-    wx.navigateTo({ url: '/pages/quiz/quiz' });
+    // 面试是首页：有上一页且是面试页则返回，否则 redirect / reLaunch，避免 navigateBack 断栈
+    const pages = getCurrentPages();
+    if (pages.length > 1) {
+      const prev = pages[pages.length - 2];
+      if (prev && prev.route === 'pages/quiz/quiz') {
+        wx.navigateBack();
+        return;
+      }
+    }
+    wx.redirectTo({
+      url: '/pages/quiz/quiz',
+      fail: () => wx.reLaunch({ url: '/pages/quiz/quiz' }),
+    });
   },
 
   onMark(e) {
