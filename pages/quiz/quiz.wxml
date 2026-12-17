@@ -20,7 +20,7 @@
           hover-stay-time="80"
         >
           <view wx:if="{{item.kind === 'hero'}}" class="bubble-ring" style="left: -{{item.ring}}px; top: -{{item.ring}}px; width: {{item.d + item.ring * 2}}px; height: {{item.d + item.ring * 2}}px;"></view>
-          <text class="bubble-name" style="font-size: {{item.fs}}px; width: {{item.tw}}px;">{{item.name}}</text>
+          <text class="bubble-name" style="font-size: {{item.fs}}px; width: {{item.tw}}px;">{{item.label}}</text>
           <text wx:if="{{item.sub}}" class="bubble-sub" style="font-size: {{item.sfs}}px;">{{item.sub}}</text>
         </view>
       </view>

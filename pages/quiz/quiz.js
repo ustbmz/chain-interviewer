@@ -122,41 +122,77 @@ function labelLen(name) {
   return Array.from(String(name || '').replace(/\s+/g, '')).length;
 }
 function topicDiameterRpx(len) {
-  return Math.min(260, 140 + Math.max(0, len - 3) * 12);
+  // 拉开直径梯度：短名明显小、长名明显大（3字≈110rpx，10字≈264rpx）
+  return Math.min(270, 110 + Math.max(0, len - 3) * 22);
 }
-// 字多的标签：短名（≤6字）一行放完，长名每行最多 4 字；
-// 字号放大且封顶，并按「文字块对角线 + 边距」反推最小直径，
-// 保证文字始终被圆完整包住；最终尺寸还会按屏幕高度整体压缩，绝不溢出屏幕。
+// 长专题名的语义词块：按词组断行，绝不从词中间切断。
+// 例：订单系统与交易流程 → 订单系统 / 与交易流程（而非 订单系/统与交/易流程）
+const TOPIC_WORDS = {
+  '订单系统与交易流程': ['订单系统', '与交易流程'],
+  '资金费率与结算系统': ['资金费率', '与结算系统'],
+  '性能优化与生产环境': ['性能优化', '与生产环境'],
+  '账户系统与保证金': ['账户系统', '与保证金'],
+  '分布式与系统设计': ['分布式', '与系统设计'],
+  '幂等与分布式事务': ['幂等', '与分布式事务'],
+  '异常处理与数据一致性': ['异常处理', '与数据一致性'],
+  '链上链下后端工程': ['链上链下', '后端工程'],
+};
+// 分行：命中语义词块就按词断；否则按字符均分（余数前摊，杜绝孤字）。
+function wrapLabel(name, maxPerLine) {
+  const chars = Array.from(String(name || ''));
+  const len = chars.length;
+  if (!len) return { label: '', lines: 1, per: 0 };
+
+  const words = TOPIC_WORDS[name];
+  if (words && words.length > 1) {
+    const per = Math.max.apply(null, words.map(s => Array.from(s).length));
+    return { label: words.join('\n'), lines: words.length, per };
+  }
+
+  const lines = Math.max(1, Math.ceil(len / maxPerLine));
+  // 余数往前摊：前 extra 行多一个字，各行长度差不超过 1（如 10字→4/3/3）
+  const base = Math.floor(len / lines);
+  const extra = len % lines;
+  const per = base + (extra ? 1 : 0);
+  const rows = [];
+  let i = 0;
+  for (let r = 0; r < lines; r++) {
+    const take = base + (r < extra ? 1 : 0);
+    rows.push(chars.slice(i, i + take).join(''));
+    i += take;
+  }
+  return { label: rows.join('\n'), lines: lines, per };
+}
+// 字号随圆直径走，不按字数封顶：长名圆更大、字号也更大，大小层次更分明。
+// 文字块对角线作为不能溢出的硬下限，边距收紧以让短名圆更小。
 function labelLayout(name, kind, baseDpx) {
   const len = labelLen(name);
   const ls = kind === 'hero' ? 3 : 1; // 字间距 px
-  const cap = len <= 6 ? len : 4;      // 短名一行放完，长名每行最多 4 字
-  const lines = Math.max(1, Math.ceil(len / cap));
-  const maxChars = Math.min(len, cap);
+  const maxPerLine = len <= 6 ? len : 4;
+  const wrap = wrapLabel(name, maxPerLine);
 
-  let fs = Math.max(11, Math.round(baseDpx * 0.20));
-  // 长名字字号封顶：越长的名字字越小，腾出空间给圆包裹
-  const fsCap = len <= 4 ? 99 : len <= 6 ? 20 : len <= 8 ? 19 : 19;
-  fs = Math.max(11, Math.min(fs, fsCap));
-  const sfs = Math.max(10, Math.round(fs * 0.72));
+  let fs = Math.max(12, Math.min(24, Math.round(baseDpx * 0.21)));
+  if (kind === 'hero') fs = Math.min(fs, 26);
+  const sfs = Math.max(10, Math.round(fs * 0.7));
 
-  // 文字块的实际宽高：最宽一行 + 标题行数 + 题数行
-  const textW = maxChars * (fs + ls);
-  const textH = lines * fs * 1.3 + 4 + sfs * 1.3;
-  const minD = Math.ceil(Math.sqrt(textW * textW + textH * textH)) + 24; // 对角线 + 边距
+  // 文字块宽高：最长一行字数 + 行数 + 题数行
+  const textW = wrap.per * (fs + ls);
+  const textH = wrap.lines * fs * 1.3 + 4 + sfs * 1.3;
+  const minD = Math.ceil(Math.sqrt(textW * textW + textH * textH)) + 18; // 对角线 + 边距
   const d = Math.max(baseDpx, minD);
 
   return {
     d,
     fs,
     sfs,
-    tw: Math.ceil(textW + 8), // 文字容器宽度贴合最宽一行，确保按 cap 换行
-    cap,
-    lines,
+    label: wrap.label,
+    tw: Math.ceil(textW + 8),
+    per: wrap.per,
+    lines: wrap.lines,
   };
 }
 
-const BUBBLE_GAP = 8; // 圆之间、圆与边缘之间留的空隙 px
+const BUBBLE_GAP = 14; // 圆之间、圆与边缘之间留的空隙 px（调大让整页更透气）
 const BUBBLE_SPEED_MIN = 7; // px/s
 const BUBBLE_SPEED_MAX = 16; // px/s
 const BUBBLE_TICK = 40; // ms，约 25 帧/秒
@@ -273,13 +309,14 @@ Page({
         fs: layout.fs,
         sfs: layout.sfs,
         tw: layout.tw,
+        label: layout.label,
         ls: d.kind === 'hero' ? 3 : 1,
-        cap: layout.cap,
+        per: layout.per,
       });
     });
 
     // 二分找最大缩放比：在装进一屏的前提下，字号和圆尽量大。
-    // 缩放后按 cap 重算换行宽度，保证文字仍被圆完整包住。
+    // 缩放后按每行字数重算宽度，标签的 \n 换行由 wrapLabel 固定，不受宽度变化影响。
     const scaled = k => baseCircles.map(c => {
       const fs = Math.max(11, Math.round(c.fs * k));
       const d = Math.round(c.d * k);
@@ -290,10 +327,11 @@ Page({
         r: d / 2 + ring,
         fs,
         sfs: Math.max(10, Math.round(c.sfs * k)),
-        tw: Math.ceil(c.cap * (fs + c.ls) + 8),
+        tw: Math.ceil(c.per * (fs + c.ls) + 8),
       });
     });
-    let lo = 0.5, hi = 1, circles = null;
+    // hi 收到 0.92：即使一屏装得下，也留出余量，避免圆贴边、彼此太挤
+    let lo = 0.5, hi = 0.92, circles = null;
     for (let i = 0; i < 32; i++) {
       const k = (lo + hi) / 2;
       const trial = scaled(k);
@@ -319,7 +357,7 @@ Page({
     this.setData({
       fieldH,
       bubbles: circles.map(c => ({
-        key: c.key, id: c.id, kind: c.kind, name: c.name, sub: c.sub,
+        key: c.key, id: c.id, kind: c.kind, name: c.name, label: c.label, sub: c.sub,
         d: c.d, ring: c.ring, fs: c.fs, sfs: c.sfs, tw: c.tw,
         x: Math.round((c.x - c.d / 2) * 10) / 10,
         y: Math.round((c.y - c.d / 2) * 10) / 10,

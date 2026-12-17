@@ -699,7 +699,8 @@ page {
   display: block;
   text-align: center;
   line-height: 1.3;
-  white-space: normal;
+  /* 换行由 JS 均匀分行后写入的 \n 决定，避免最后一字孤行 */
+  white-space: pre-line;
   word-break: break-all;
   overflow-wrap: break-word;
 }
