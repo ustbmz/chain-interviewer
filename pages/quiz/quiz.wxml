@@ -40,18 +40,22 @@
 
       <view wx:if="{{!queue[idx].showA}}" class="under">
         <view class="field-head">
-          <text>你的回答</text>
+          <text class="{{inputFocused ? 'field-label focused' : 'field-label'}}">你的回答</text>
           <text class="counter">{{written.length}} / 2000</text>
         </view>
-        <textarea
-          class="type-input"
-          value="{{written}}"
-          bindinput="onTextInput"
-          maxlength="2000"
-          auto-height
-          placeholder="先说结论，再讲实现步骤与关键取舍…"
-          placeholder-class="type-ph"
-        ></textarea>
+        <view class="type-input-wrap {{inputFocused ? 'focused' : ''}}">
+          <textarea
+            class="type-input"
+            value="{{written}}"
+            bindinput="onTextInput"
+            bindfocus="onInputFocus"
+            bindblur="onInputBlur"
+            maxlength="2000"
+            auto-height
+            placeholder="先说结论，再讲实现步骤与关键取舍…"
+            placeholder-class="type-ph"
+          ></textarea>
+        </view>
 
         <view class="hint-card">
           <view class="hint-title">回答小提示</view>
@@ -60,17 +64,42 @@
           <view class="hint-row"><text class="hint-i">03</text><text>最后交代钱和订单停在哪</text></view>
         </view>
 
-        <view class="compare {{canCompare ? 'ready' : 'disabled'}}" bindtap="onReveal">对照要点 →</view>
+        <view
+          class="compare {{canCompare ? 'ready' : 'disabled'}}"
+          bindtap="onReveal"
+          hover-class="{{canCompare ? 'compare-press' : 'none'}}"
+          hover-stay-time="120"
+        >{{canCompare ? '对照要点 →' : '写下回答后对照要点'}}</view>
       </view>
 
       <view wx:if="{{queue[idx].showA}}" class="ans under">
-        <text wx:if="{{queue[idx].written}}" class="mine-text">{{queue[idx].written}}</text>
+        <view class="revealed-tag">✓ 已对照要点</view>
 
-        <view wx:for="{{queue[idx].points}}" wx:for-item="pt" wx:key="*this" class="point">{{pt}}</view>
+        <view wx:if="{{queue[idx].written}}" class="mine-block">
+          <view class="block-label">你的回答</view>
+          <text class="mine-text">{{queue[idx].written}}</text>
+        </view>
 
-        <view class="textrow center">
-          <text class="textbtn" data-st="known" bindtap="onMark">答到了</text>
-          <text class="textbtn" data-st="review" bindtap="onMark">漏了要点</text>
+        <view class="refs-block">
+          <view class="block-label">参考要点</view>
+          <view class="point-list">
+            <view wx:for="{{queue[idx].points}}" wx:for-item="pt" wx:key="*this" class="point-row">
+              <view class="point-no">{{index + 1}}</view>
+              <text class="point-text">{{pt}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="self-section">
+          <view class="self-title">对照后，你答得怎么样？</view>
+          <view class="self-row">
+            <view class="self-btn good" data-st="known" bindtap="onMark" hover-class="self-press" hover-stay-time="100">
+              <text class="self-ico">✓</text><text>答到了</text>
+            </view>
+            <view class="self-btn warn" data-st="review" bindtap="onMark" hover-class="self-press" hover-stay-time="100">
+              <text class="self-ico">↻</text><text>漏了要点</text>
+            </view>
+          </view>
         </view>
       </view>
     </view>

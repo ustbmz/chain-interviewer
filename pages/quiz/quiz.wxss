@@ -825,14 +825,26 @@ page {
   font-size: 22rpx;
   color: #5f6d7d;
 }
+.play .type-input-wrap {
+  border: 1rpx solid rgba(140, 180, 225, 0.22);
+  border-radius: 18rpx;
+  background: rgba(255, 255, 255, 0.035);
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.play .type-input-wrap.focused {
+  border-color: rgba(111, 168, 255, 0.85);
+  background: rgba(111, 168, 255, 0.06);
+  box-shadow: 0 0 0 3rpx rgba(111, 168, 255, 0.16), 0 8rpx 28rpx rgba(111, 168, 255, 0.14);
+}
 .play .type-input {
   display: block;
   width: 100%;
   min-height: 260rpx;
   margin-top: 0;
   padding: 24rpx 26rpx;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1rpx solid rgba(140, 180, 225, 0.22);
+  background: transparent;
+  border: none;
   border-radius: 18rpx;
   box-sizing: border-box;
   font-size: 28rpx;
@@ -875,19 +887,161 @@ page {
   margin-top: 32rpx;
   padding: 22rpx 0;
   border-radius: 999rpx;
-  background: rgba(111, 168, 255, 0.14);
-  border: 1rpx solid rgba(111, 168, 255, 0.38);
-  color: #9cc4ff;
   font-size: 28rpx;
   font-weight: 600;
   text-align: center;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.08s ease;
 }
-.play .compare.ready {
-  background: #6fa8ff;
-  border-color: #6fa8ff;
-  color: #0d1117;
-  box-shadow: 0 8rpx 28rpx rgba(111, 168, 255, 0.22);
-}
+
+/* 默认 / 未输入：明确的灰色幽灵态，与可点态一眼可分 */
 .play .compare.disabled {
-  opacity: 0.55;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1rpx solid rgba(140, 180, 225, 0.18);
+  color: #7d8b9c;
+  opacity: 1;
+}
+
+/* 就绪 / 已输入：实心亮蓝 + 发光，明确可点 */
+.play .compare.ready {
+  background: linear-gradient(180deg, #7cb2ff, #5f9bf2);
+  border: 1rpx solid #7cb2ff;
+  color: #0d1117;
+  box-shadow: 0 8rpx 28rpx rgba(111, 168, 255, 0.28), inset 0 1rpx 0 rgba(255, 255, 255, 0.35);
+}
+
+/* 按下态：更深、内收、光晕收敛，给出明确的按压反馈 */
+.play .compare.ready.compare-press {
+  background: linear-gradient(180deg, #4f8feb, #3f7fd8);
+  border-color: #4f8feb;
+  box-shadow: inset 0 2rpx 8rpx rgba(0, 0, 0, 0.25);
+  transform: scale(0.985);
+}
+
+/* 聚焦时字段标题提亮 */
+.play .field-label.focused {
+  color: #9cc4ff;
+}
+
+/* 已查看态：答案区顶部的状态标识，与待对照状态清晰区分 */
+.play .revealed-tag {
+  display: inline-block;
+  margin: 4rpx 0 22rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  background: rgba(90, 200, 160, 0.12);
+  border: 1rpx solid rgba(90, 200, 160, 0.35);
+  color: #7fd8b0;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+/* 分区小标题：你的回答 / 参考要点 */
+.play .block-label {
+  margin: 0 0 14rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  color: #6f8daf;
+}
+
+/* 你的回答：低调卡片，和参考要点区分 */
+.play .mine-block {
+  margin-bottom: 30rpx;
+  padding: 20rpx 24rpx;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1rpx solid rgba(140, 180, 225, 0.14);
+  border-radius: 16rpx;
+}
+.play .mine-block .block-label { color: #7d8b9c; }
+.play .mine-text {
+  display: block;
+  font-size: 27rpx;
+  line-height: 1.7;
+  color: #a9b6c4;
+  white-space: pre-wrap;
+}
+
+/* 参考要点：带序号的卡片列表 */
+.play .point-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+.play .point-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 18rpx;
+  padding: 18rpx 20rpx;
+  background: rgba(111, 168, 255, 0.06);
+  border: 1rpx solid rgba(111, 168, 255, 0.16);
+  border-radius: 14rpx;
+}
+.play .point-no {
+  flex: none;
+  min-width: 40rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  text-align: center;
+  border-radius: 12rpx;
+  background: rgba(111, 168, 255, 0.18);
+  color: #9cc4ff;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+.play .point-text {
+  flex: 1;
+  font-size: 27rpx;
+  line-height: 1.65;
+  color: #e6edf3;
+}
+
+/* 自评区 */
+.play .self-section {
+  margin-top: 40rpx;
+  padding-top: 30rpx;
+  border-top: 1rpx solid rgba(140, 180, 225, 0.12);
+}
+.play .self-title {
+  margin-bottom: 20rpx;
+  font-size: 24rpx;
+  color: #8ba0b8;
+  text-align: center;
+}
+.play .self-row {
+  display: flex;
+  flex-direction: row;
+  gap: 20rpx;
+}
+.play .self-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  padding: 22rpx 0;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  text-align: center;
+  transition: transform 0.08s ease, filter 0.15s ease;
+}
+.play .self-btn.good {
+  background: rgba(90, 200, 160, 0.14);
+  border: 1rpx solid rgba(90, 200, 160, 0.45);
+  color: #7fd8b0;
+}
+.play .self-btn.warn {
+  background: rgba(240, 180, 90, 0.12);
+  border: 1rpx solid rgba(240, 180, 90, 0.4);
+  color: #f0c46a;
+}
+.play .self-ico {
+  font-size: 28rpx;
+  font-weight: 700;
+}
+.play .self-btn.self-press {
+  transform: scale(0.97);
+  filter: brightness(1.25);
 }

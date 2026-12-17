@@ -228,6 +228,7 @@ Page({
     showTopics: false,
     written: '',
     canCompare: false,
+    inputFocused: false,
     skipped: [],
   },
 
@@ -454,6 +455,7 @@ Page({
       showTopics: false,
       written: '',
       canCompare: false,
+      inputFocused: false,
       skipped: [],
     });
     this._speakQuestion();
@@ -523,6 +525,14 @@ Page({
     });
   },
 
+  onInputFocus() {
+    this.setData({ inputFocused: true });
+  },
+
+  onInputBlur() {
+    this.setData({ inputFocused: false });
+  },
+
   onReveal() {
     feedback.tap();
     const cur = this.data.queue[this.data.idx];
@@ -576,6 +586,7 @@ Page({
         missed,
         written: '',
         canCompare: false,
+        inputFocused: false,
       });
       this._speakQuestion();
     }
